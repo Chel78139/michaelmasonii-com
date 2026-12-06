@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#2563EB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPS: Chapter One | Michael Mason</title>
+<meta name="description" content="Read the first chapter of GPS by Michael Mason. Free.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #2563EB;
+  --bg-dark: #1D4FCC;
+  --bg-deeper: #1845B5;
+  --white: #FFFFFF;
+  --white-soft: rgba(255, 255, 255, 0.85);
+  --white-muted: rgba(255, 255, 255, 0.55);
+  --gold: #C9A84C;
+  --gold-dark: #9A7D35;
+  --gold-glow: rgba(201, 168, 76, 0.12);
+  --scripture-bg: rgba(0, 0, 0, 0.12);
+  --input-bg: rgba(0, 0, 0, 0.15);
+  --input-border: rgba(201, 168, 76, 0.35);
+  --display: 'Oswald', sans-serif;
+  --body: 'Crimson Pro', Georgia, serif;
+  --ui: 'Montserrat', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: #2563EB;
+  background: var(--bg);
+  color: #FFFFFF;
+  color: var(--white);
+  font-family: var(--body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ---- HERO ---- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(201, 168, 76, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-gps {
+  font-family: var(--display);
+  font-size: clamp(4rem, 15vw, 8rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+  position: relative;
+}
+
+.hero-system {
+  font-family: var(--ui);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+}
+
+.hero-pin {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 1.5rem;
+  opacity: 0.7;
+}
+
+.hero-subtitle {
+  font-family: var(--body);
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--white);
+  opacity: 0.75;
+  max-width: 400px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-cta-line {
+  font-family: var(--ui);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white-soft);
+  margin-bottom: 0.5rem;
+}
+
+.hero-chapter {
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--white);
+  opacity: 0.6;
+}
+
+/* ---- EMAIL GATE ---- */
+.email-gate {
+  padding: 3rem 1.5rem 4rem;
+  text-align: center;
+  border-top: 1px solid rgba(201, 168, 76, 0.15);
+}
+.email-gate.is-hidden { display: none; }
+
+.gate-heading {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+
+.gate-sub {
+  font-family: var(--body);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--white-soft);
+  margin-bottom: 2rem;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.gate-input {
+  font-family: var(--ui);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--white);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  padding: 0.9rem 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+.gate-input::placeholder { color: rgba(255, 255, 255, 0.4); }
+.gate-input:focus { border-color: var(--gold); background: rgba(0, 0, 0, 0.2); }
+
+.gate-button {
+  font-family: var(--ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--gold);
+  padding: 1rem 2rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+.gate-button:hover { background: #D4B35A; transform: translateY(-1px); }
+.gate-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.gate-consent {
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--white-muted);
+  margin-top: 0.25rem;
+}
+
+.gate-error {
+  font-family: var(--ui);
+  font-size: 0.75rem;
+  color: #FFB4B4;
+  margin-top: 0.25rem;
+  display: none;
+}
+
+/* ---- GATED CONTENT ---- */
+.gated-content { display: none; }
+.gated-content.is-visible { display: block; }
+
+/* ---- CHAPTER WRAPPER (cream page) ---- */
+.chapter-wrapper {
+  background: #FAF6EF;
+  padding: 0;
+}
+
+/* ---- CHAPTER ---- */
+.chapter {
+  padding: 4rem 1.5rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.chapter-label {
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-title {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #1A1A1A;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--gold-dark);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.chapter p {
+  font-family: var(--body);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: #1A1A1A;
+  margin-bottom: 1rem;
+  text-indent: 1.5em;
+}
+
+.chapter p.no-indent { text-indent: 0; }
+.chapter p.emphasis { font-weight: 500; text-indent: 0; }
+.chapter p.standalone { text-indent: 0; margin-top: 1.5rem; margin-bottom: 1.5rem; font-weight: 500; }
+
+.scripture-block {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 2px solid var(--gold);
+  background: rgba(201, 168, 76, 0.06);
+}
+
+.scripture-text {
+  font-family: var(--body);
+  font-size: 1.05rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.75;
+  color: #1A1A1A;
+  text-indent: 0 !important;
+  margin-bottom: 0.4rem !important;
+}
+
+.scripture-ref {
+  font-family: var(--ui);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--gold-dark);
+  text-indent: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.hebrew-word { font-weight: 600; font-style: italic; color: var(--gold); }
+
+.walk-this-out {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(154, 125, 53, 0.25);
+  background: rgba(201, 168, 76, 0.06);
+}
+
+.walk-title {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.walk-this-out p { text-indent: 0; font-size: 1rem; color: #1A1A1A; }
+
+/* ---- BOOK CTA ---- */
+.book-cta {
+  padding: 4rem 1.5rem 5rem;
+  text-align: center;
+  border-top: 1px solid rgba(201, 168, 76, 0.15);
+  position: relative;
+}
+
+.book-cta::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-eyebrow {
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+
+.cta-heading {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+.cta-text {
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--white-soft);
+  max-width: 420px;
+  margin: 0 auto 2rem;
+  position: relative;
+}
+
+.cta-button {
+  display: inline-block;
+  font-family: var(--ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--gold);
+  padding: 1rem 2.5rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+  -webkit-appearance: none;
+  border-radius: 0;
+  position: relative;
+}
+.cta-button:hover { background: #D4B35A; transform: translateY(-1px); }
+
+.cta-note {
+  font-family: var(--ui);
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--white-muted);
+  margin-top: 0.75rem;
+  position: relative;
+}
+
+/* ---- FAQ ---- */
+.faq-wrapper {
+  background: #FAF6EF;
+  padding: 0;
+}
+
+.faq {
+  padding: 4rem 1.5rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.faq-heading {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--gold-dark);
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.faq-item {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(154, 125, 53, 0.15);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.faq-q {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1A1A1A;
+  margin-bottom: 0.5rem;
+}
+
+.faq-a {
+  font-family: var(--body);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: #1A1A1A;
+}
+
+/* ---- BRAND FILTER ---- */
+.brand-filter {
+  padding: 2.5rem 1.5rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.08);
+  text-align: center;
+}
+
+.brand-filter-items {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.brand-filter-item { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+
+.bf-label {
+  font-family: var(--ui);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+/* ---- FOOTER ---- */
+.footer {
+  padding: 2.5rem 1.5rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.08);
+  text-align: center;
+}
+
+.footer-name {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.footer-ministry {
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: var(--white-muted);
+}
+
+@media (min-width: 768px) {
+  .hero { padding: 5rem 4rem; }
+  .email-gate { padding: 4rem; }
+  .chapter { padding: 5rem 2rem; }
+  .faq { padding: 5rem 2rem; }
+  .book-cta { padding: 5rem 4rem 6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cta-button, .gate-button { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-gps">GPS</div>
+  <svg class="hero-pin" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 1C6.48 1 2 5.48 2 11c0 7.5 10 19 10 19s10-11.5 10-19c0-5.52-4.48-10-10-10zm0 13.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+  </svg>
+  <p class="hero-subtitle">Every Man Made It But Me.<br>Then I Heard One Word.</p>
+  <p class="hero-cta-line">Read Chapter One Free</p>
+  <p class="hero-chapter">When Is It My Turn?</p>
+</section>
+
+<!-- EMAIL GATE -->
+<section class="email-gate" id="emailGate">
+  <h2 class="gate-heading">Enter your email to unlock the chapter</h2>
+  <p class="gate-sub">The first chapter of GPS. Four men. One question. What am I here for? Free.</p>
+  <div class="gate-form">
+    <input type="email" id="gateEmail" class="gate-input" placeholder="Your email address" autocomplete="email" required />
+    <button class="gate-button" id="gateSubmit" onclick="handleGateSubmit()">Unlock Chapter One</button>
+    <p class="gate-consent">By signing up, you agree to receive emails from Michael Mason. Unsubscribe anytime.</p>
+    <p class="gate-error" id="gateError">Please enter a valid email address.</p>
+  </div>
+</section>
+
+<!-- GATED CONTENT -->
+<div class="gated-content" id="gatedContent">
+
+<div class="chapter-wrapper">
+<section class="chapter" id="chapterStart">
+  <p class="chapter-label">Chapter One</p>
+  <h2 class="chapter-title">When Is It My Turn?</h2>
+
+  <h3 class="section-title">The Call</h3>
+
+  <p class="no-indent">I had not spoken to this man in five years. Not since the day we graduated. And there I was, dialing a number I had no business still knowing, to tell him about a dream.</p>
+
+  <p>He picked up. I did not ease into it. I told him exactly what I had seen.</p>
+
+  <p>Bro, I had a dream about you. You were a doctor. You had made some kind of medicine, a cure, and it healed more people than I could count. And I believe God wants you to go to medical school.</p>
+
+  <p>The line went quiet. Then he said the thing people always say when God uses you to name something they kept secret.</p>
+
+  <p class="standalone">That is crazy.</p>
+
+  <p>Crazy, because the application was already sitting in front of him, and he had not filled out a single line of it. He had been going back and forth for a while. Becoming a doctor would take years, and he kept landing on the same question. Was it even worth it? He had not said yes and he had not said no. He was stuck, and he told no one. Then a man he had not spoken to in five years called out of nowhere and told him exactly where that road ended. He described the doctor Nick would become, while Nick still stood at the very start of it, too unsure to take the first step.</p>
+
+  <p class="emphasis">He filled out the application. He got in. He finished. Nick is a doctor today.</p>
+
+  <h3 class="section-title">The One Man I Could Not See</h3>
+
+  <p class="no-indent">Here is the thing I can do. I can look at a man and see what God buried in him before he sees it himself. I saw it in Nick over the phone. I have seen it in a kid the whole world had already given up on. I have seen it in a man pouring a real gift down the drain in a nightclub.</p>
+
+  <p>But for the longest stretch of my life, there was one man I could not see it in. Me.</p>
+
+  <p>One by one, every man I came up with made it, and I stood still and watched. They got the jobs, the houses, the titles, the kind of life that is supposed to mean a man made it. I was happy for them, I really was. But every time another one of them arrived, the same question went off in me like an alarm I could not shut off. When is it my turn?</p>
+
+  <p>From the outside I was moving. I had the degree. I had the job that paid the bills. I looked like a man going somewhere. But a car can run all day on a full tank and never arrive, as long as the man behind the wheel never set a destination. That was me. Hands on the wheel, foot on the gas, no idea where I was going.</p>
+
+  <p>Hold that picture of me, stuck in the driveway of my own life. I am going to tell you what finally moved me. But first, the two men I mentioned, because what happened to them is the same thing that happened to me.</p>
+
+  <h3 class="section-title">The Kid and the Cook</h3>
+
+  <p class="no-indent">The first is a young man named John. When I met him, John was the angriest kid in a behavioral treatment center, and everyone had already written him off as a problem with no solution. But I saw a gift hiding inside the very thing they all wanted gone. I pointed it out, I planted one seed, and I let it go. John became a professional boxer. The thing everybody tried to throw away was the exact thing God had placed in him on purpose.</p>
+
+  <p>The second is my friend Ben. When I met him, Ben was making reggae music and living in the clubs, a party every night of the week. But I saw something in him the clubs were wasting. So my wife and I sat him down and told him the truth. You have a gift, and it was made to worship God, not the weekend. Start making gospel music. And start cooking, because the man loves to cook even more than he loves to make music.</p>
+
+  <p>His first words were the words almost every man says. I do not know how I am going to make money off of that. I gave him three words back. Just try it.</p>
+
+  <p>Ben can cook. I mean the man can really cook. He tried it, and it took off. His cooking pays every bill he has now, all of them, off the gift that was in his hands the whole time. It grew enough that his wife is able to leave her own job to come help him run it, and together the two of them can bring in more than either of them ever made working for somebody else. He got so good that a celebrity restaurant down in Florida offered him six figures and a place to live to come cook for them. He told me not long ago, bro, thank you for helping me see that I do not have to wake up on anybody else's clock. I wake up on mine now.</p>
+
+  <h3 class="section-title">Then I Heard One Word</h3>
+
+  <p class="no-indent">So what finally moved me? One night, God answered the question I had stopped saying out loud. He handed me a destination.</p>
+
+  <p>And it came with a single word, one I had heard a thousand times out of the little screen on my dashboard and never once thought about. Recalculating. That is what God did to me. He did not shame me for the years on the wrong road. He did not read me the list of every wrong turn I had taken. He took the destination He had set for me before I was born, measured it against where I was actually standing, and started moving me toward it. The man who sat lost got up and started walking, and he has not stopped since.</p>
+
+  <p>That is what the three letters on the cover of this book mean. GPS. God's Positioning System. God knows exactly where you are, and He knows exactly where He is taking you. He set a position for your life before you took your first breath, and when you have burned years on the wrong road, He does not throw the map away. He recalculates you.</p>
+
+  <p>And that is the name for what you just watched happen to four men. Nick, frozen in front of an application he could not bring himself to fill out. John, written off in a treatment center. Ben, pouring a gift down the drain in a nightclub. And me, lost in plain sight with my hands on the wheel. Four different men. One God, recalculating every one of us toward the thing He wrote before we were born.</p>
+
+  <h3 class="section-title">You Can See Yourself in One of Them</h3>
+
+  <p class="no-indent">Look at them. A doctor. A fighter. A cook. Nothing alike on the surface. But underneath, the exact same thing happened to every one of them. Each one was carrying something God placed in him before he was born. Each one almost left it buried, because nobody told him it was worth anything, or because he could not see how it would ever pay. And each one, the moment he pointed that gift at the purpose God made it for, watched the doors open and the provision follow.</p>
+
+  <p>I am not a special case, and neither are they. Not one of these men was more gifted than you are. The only difference between them and the man who is still stuck is that somebody showed them what they were carrying, and they decided to pick it up. You are holding the same map they were handed. And everything in these pages is here to do for you exactly what it did for Nick, for John, for Ben, and for me.</p>
+
+  <div class="walk-this-out">
+    <h3 class="walk-title">Walk This Out</h3>
+    <p>Before you read another page, answer one honest question, and do not rush it. If I called you out of the blue the way I called Nick, and told you God had shown me what you were made for, what is the thing you are already afraid I would say?</p>
+    <p>Do not overthink it. The first answer that rises up is usually the one you have been ignoring. Write it down somewhere you will find it again. We are going to come back to it.</p>
+    <p>I promised you provision, and you have watched it show up for four men. But provision was never really the thing you were after. Under the money, under the title, under the proving, there is one thing every man is actually chasing, and almost none of them can name it. I could not name it for years, even while I chased it. Let me tell you what it is.</p>
+  </div>
+</section>
+</div>
+
+<!-- BOOK ANNOUNCEMENT -->
+<section class="book-cta">
+  <span class="cta-eyebrow">The Full Book</span>
+  <h2 class="cta-heading">GPS Is Coming</h2>
+  <p class="cta-text">KJV, the Book of Enoch, the Book of Jubilees, the Apocrypha, and Hebrew word studies. Finding What God Already Finished in You.</p>
+  <p class="cta-note">Available soon in hardcover, paperback, and e-book.</p>
+</section>
+
+<!-- FAQ -->
+<div class="faq-wrapper">
+<section class="faq">
+  <h2 class="faq-heading">Questions About GPS</h2>
+
+  <div class="faq-item">
+    <p class="faq-q">Who is this book for?</p>
+    <p class="faq-a">The man who has done everything he was told to do, checked every box they handed him, and still cannot answer the one question that matters. What am I here for?</p>
+  </div>
+
+  <div class="faq-item">
+    <p class="faq-q">What will I walk away with?</p>
+    <p class="faq-a">By the last page, you will have named your purpose in a single sentence and you will have the steps to walk it. Not a vague feeling. A sentence you can say out loud.</p>
+  </div>
+
+  <div class="faq-item">
+    <p class="faq-q">What makes this book different?</p>
+    <p class="faq-a">Most books on purpose hand you a personality test and a pep talk. This one hands you a blueprint, and it was drawn before you were born.</p>
+  </div>
+
+  <div class="faq-item">
+    <p class="faq-q">Is it too late for me?</p>
+    <p class="faq-a">You are not too late. What God wrote for you did not expire because you spent years on the wrong road. It is still there with your name on it.</p>
+  </div>
+</section>
+</div>
+
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer-name">Michael Mason</p>
+  <p class="footer-ministry">@MichaelMasonII</p>
+</footer>
+
+<script>
+var KIT_GPS_FORM_ID = 'YOUR_GPS_FORM_ID';
+var capturedEmail = '';
+
+try {
+  if (localStorage.getItem('mm_gps_unlocked') === 'true') {
+    document.getElementById('emailGate').classList.add('is-hidden');
+    document.getElementById('gatedContent').classList.add('is-visible');
+    capturedEmail = localStorage.getItem('mm_gps_email') || '';
+  }
+} catch(e) {}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+async function subscribeToKit(formId, email) {
+  try {
+    var response = await fetch('https://app.kit.com/forms/' + formId + '/subscriptions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ email_address: email })
+    });
+    return response.ok;
+  } catch (e) {
+    console.error('Kit subscription error:', e);
+    return true;
+  }
+}
+
+async function handleGateSubmit() {
+  var emailInput = document.getElementById('gateEmail');
+  var errorEl = document.getElementById('gateError');
+  var submitBtn = document.getElementById('gateSubmit');
+  var email = emailInput.value.trim();
+
+  errorEl.style.display = 'none';
+
+  if (!isValidEmail(email)) {
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'UNLOCKING...';
+
+  capturedEmail = email;
+  await subscribeToKit(KIT_GPS_FORM_ID, email);
+
+  try {
+    localStorage.setItem('mm_gps_unlocked', 'true');
+    localStorage.setItem('mm_gps_email', email);
+  } catch(e) {}
+
+  document.getElementById('emailGate').classList.add('is-hidden');
+  document.getElementById('gatedContent').classList.add('is-visible');
+
+  setTimeout(function() {
+    document.getElementById('chapterStart').scrollIntoView({ behavior: 'smooth' });
+  }, 100);
+}
+
+document.getElementById('gateEmail').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    handleGateSubmit();
+  }
+});
+</script>
+
+</body>
+</html>

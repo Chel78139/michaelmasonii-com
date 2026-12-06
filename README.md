@@ -29,8 +29,8 @@ URL. `fitness/index.html` serves at `michaelmasonii.com/fitness`.
 2. Delete the `redirects` block from `vercel.json`, otherwise `/` keeps
    redirecting to `/gps`.
 
-## Pending
+## Email capture
 
-The GPS page posts signups to Kit (ConvertKit). `KIT_GPS_FORM_ID` in
-`gps/index.html` is still the placeholder `YOUR_GPS_FORM_ID`, so emails are not
-being captured yet — swap in the real Kit form ID.
+Signups on the GPS page post to Kit form `10294094`
+(`michael-mason-ii.kit.com`). The form ID lives in `KIT_GPS_FORM_ID` near the
+top of the script block in `gps/index.html`.
